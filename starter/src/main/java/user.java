@@ -23,15 +23,15 @@ public class user {
         this.balance = balance;
     }
 
-    private String getUserName(){
+    protected String getUserName(){
         return userName;
     }
 
-    private int getUserId(){
+    protected int getUserId(){
         return userId;
     }
 
-    private BigDecimal getBalance(){
+    protected BigDecimal getBalance(){
         return balance;
     }
 
