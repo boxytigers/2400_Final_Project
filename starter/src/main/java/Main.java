@@ -1,3 +1,9 @@
+//Katelyn Gezalian and Margaret Oh
+//12/05/2026
+//CS2400 - Data Structures
+/*Banking Management System: The application should model account creation, balance inquiry, 
+deposits, withdrawals, and transfers between synthetic accounts. It must maintain transaction history and reject invalid operations. */
+
 package edu.cpp.cs2400.starter;
 
 /**
