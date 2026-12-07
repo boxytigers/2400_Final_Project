@@ -66,5 +66,7 @@ public class fundChange {
 
         //target is transaction object which deposits the amount in their acount
         //transaction target = new transaction("username", 1,1, "recAcc", 1, amount, 2);
+        bank transaction = transaction.get(recAcc);
+        transaction.setBalance(recAcc.getBalance() + amount);
     }
 }

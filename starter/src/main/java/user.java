@@ -13,13 +13,15 @@ public class user {
         Write a method to sync transaction and balance
 
     */
-    private String userName;
-    private int userId;
-    private BigDecimal balance;
+    //NOTE: MAKING ALL VARIABLES PROTECTED FOR NOW, EASIER TO RUN THE CODE, FEEL FREE TO EDIT LATER :)
+
+    protected static String userName = "null";
+    protected static int userId = 0;
+    protected static BigDecimal balance = BigDecimal.ZERO; //0
 
     protected user(String userName, int userId, BigDecimal balance){
         this.userName = userName;
-        this.userId = userId;
+        this.userId = userId++; //TODO: Don't set == to userID, set equal to list # or userID counter
         this.balance = balance;
     }
 
