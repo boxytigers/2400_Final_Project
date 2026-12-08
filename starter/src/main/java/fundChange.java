@@ -23,7 +23,7 @@ public class fundChange {
 
         //this may not work, or must be specifically initialized when called bc we are using a bigdecimal return type and recAcc is a string...
         recAcc = transaction.getRecAcc();   //Questionable
-
+     
         if (action == 1)    //withdraw
         {
             withdraw();
