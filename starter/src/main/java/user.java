@@ -1,30 +1,53 @@
-import java.math.BigDecimal;
+//import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class user {
 
-    protected static String person = null;
+    protected String person = null;
 
     protected static int execution = 0;
 
-
     //Personal Inquiry Method
     protected static void personalInquiry(){
+        transaction t = new transaction();
 
-        System.out.println(transaction.userName + "'s personal Inquiry: ");
+        String person = t.getUserName() + t.getUserId();
 
-        System.out.println("UserId: " + transaction.userId);
+        System.out.println(t.getUserName() + "'s personal Inquiry: ");
+
+        System.out.println("UserId: " + t.getUserId());
         System.out.println();
 
-        System.out.println("Current Balance: $" + transaction.balance);
+        System.out.println("Current Balance: $" + t.getBalance());
         System.out.println();
 
         //Output new arrayList with that person's transaction history
         System.out.println("Transaction History: " );
-        System.out.println(userMenu.bank.getOrDefault(person, new ArrayList<>()));
-        
+        //System.out.println(userMenu.bank.get(person));
+
+        String actionName = null;
+
+        //How do we get it to print different neighbors
+        //How do we get it to print the associated neighbors with the transactionId
+        for(transaction history : userMenu.bank.getOrDefault(person, new ArrayList<>())){
+
+            System.out.println(person + ":" + history);
+
+            if(t.getAction() == 1) actionName = "withdrawal";
+            if(t.getAction() == 2) actionName = "deposit";
+            if(t.getAction() == 3) actionName = "transfer";
+
+            System.out.println("User: " + person);
+            System.out.println("Action: " + actionName); //fix 
+            System.out.println("TransactionID: " + t.getTransactionId());
+            System.out.println("Amount Modified: $" + t.getAmount());
+            System.out.println("New Balance: $" + t.getBalance());
+            System.out.println("Recieving Account: " + t.getRecAcc());
+            System.out.println();
+        }
     }
+    
 
     //General Inquiry Method
     protected static void generalInquiry(){
@@ -34,8 +57,8 @@ public class user {
         System.out.println("Total users: " + userMenu.bank.size()); //print total # of user objects/OR latest userId
         System.out.println();
 
-        System.out.println("Total amount of transactions: " );
-        //TODO: Finish this
+        //Size of queue is equivalent to amount of transactions since transactions make up queue
+        System.out.println("Total amount of transactions: " + userMenu.queue.size());
     }
 
     //Method to create Account
@@ -84,6 +107,11 @@ public class user {
 
         String person = transaction.userName + transaction.userId;
 
+        keyboard.nextLine();
+        
+        System.out.println("Now, please enter your account name: ");
+        person = keyboard.nextLine();
+
         System.out.println();
 
         while(!userMenu.bank.containsKey(person)) //Look up account
@@ -113,14 +141,12 @@ public class user {
         transaction withDraw = new transaction(transaction.userName, transaction.userId, transaction.balance, transaction.recAcc, transaction.transactionId, transaction.amount, transaction.action);
 
         fundChange fundChange = new fundChange(); //Creates call to Class
-        fundChange.fundChange(withDraw);
         
-        //TODO: QUEUE
-        //userMenu.queue.add(fundChange.fundChange(withDraw));
+        //TODO: QUEUE, fill the queue before executing
+        userMenu.queue.add(() -> fundChange.fundChange(withDraw));
 
         //Add transaction to hashMap
-        userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(withDraw);
-
+        //userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(withDraw);
     }
 
     //Method that calls deposit method
@@ -134,18 +160,21 @@ public class user {
         transaction deposit = new transaction(transaction.userName, transaction.userId, transaction.balance, transaction.recAcc, transaction.transactionId, transaction.amount, transaction.action);
 
         fundChange fundChange = new fundChange(); 
-        fundChange.fundChange(deposit);
+
+        userMenu.queue.add(() -> fundChange.fundChange(deposit));
                     
         //Add transaction to hashMap
-        userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(deposit);
+        //userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(deposit);
     }
 
     //Method that calls transfer method
     protected static void initializeTransfer(Scanner keyboard){
         String person = transaction.userName + transaction.userId;
 
-        System.out.println("Please enter the username of the recieving account: ");
-        transaction.recAcc = keyboard.next();
+        keyboard.nextLine();
+
+        System.out.println("Please enter the username and userId of the recieving account. Ex: Leon Kennedy1: ");
+        transaction.recAcc = keyboard.nextLine();
 
         System.out.println("Please enter the amount you would like to transfer: ");
         transaction.amount = keyboard.nextBigDecimal();
@@ -154,10 +183,11 @@ public class user {
         transaction transfer = new transaction(transaction.userName, transaction.userId, transaction.balance, transaction.recAcc, transaction.transactionId, transaction.amount, transaction.action);
 
         fundChange fundChange = new fundChange(); 
-        fundChange.fundChange(transfer);
-                    
+        
+        userMenu.queue.add(() -> fundChange.fundChange(transfer));
+
         //Add transaction to hashMap
-        userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transfer);
+        //userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transfer);
 
     }
 
@@ -171,7 +201,7 @@ public class user {
         System.out.println("1) Withdrawal");
         System.out.println("2) Deposit");
         System.out.println("3) Transfer");
-        System.out.println("4) Account Inquiry");
+        System.out.println("4) General Inquiry");
         System.out.println("5) Close Program");
         System.out.println("6) Return Home");
         transaction.action = keyboard.nextInt();
@@ -207,41 +237,56 @@ public class user {
 
     //Method to prompt next Action
     protected static void nextAction(Scanner keyboard){
-        System.out.println("To perform another action, please enter the number 1: ");
+        System.out.println("In order to continue, please enter the number 1: ");
         transaction.action = keyboard.nextInt();
 
         System.out.println();
-
-        if(transaction.action != 5){
-            user.mainMenu(person, keyboard);
-        }
     }
 
     //Method to initialize Action
     protected static void executeAction(Scanner keyboard){
+
         if(transaction.action == 1){
+            transaction.transactionId++;
             user.initializeWithDraw(keyboard);
         }
         else if(transaction.action == 2){
+            transaction.transactionId++;
             user.initializeDeposit(keyboard);
         }
         else if(transaction.action == 3){
+            transaction.transactionId++;
             user.initializeTransfer(keyboard);
         }
         else if(transaction.action == 4){ //Questionable if users should be able to access general summary,implementing anyways since we can always remove it
-            System.out.println("Would you prefer to make: 1) a general inquiry or 2) a personal inquiry?");
-            transaction.action = keyboard.nextInt();
-
-            if(transaction.action == 1){
                 //output general inquiry
                 System.out.println();
                 user.generalInquiry();
-            }
-            else if(transaction.action == 2){
-                //output personal inquiry
-                System.out.println();
-                user.personalInquiry();
-            }
+
         }
+        else if(transaction.action == 6){
+            returnHome(keyboard);
+        }
+        else if(transaction.action == 5){
+            endProgram(keyboard);
+        }
+    }
+
+    protected static void accountHistory(Scanner keyboard){
+        System.out.println();
+        System.out.println("All actions completed! Would you like to view your account history? Enter 1) Yes 2) No");
+        transaction.summary = keyboard.nextInt();
+
+        if(transaction.summary == 1){
+            user.personalInquiry();
+        }
+
+        System.out.println();
+    }
+
+    protected static void endProgram(Scanner keyboard){
+        System.out.println("Would you like to end the program? Enter 5 to complete action: ");
+        transaction.action = keyboard.nextInt();
+        transaction.exit = transaction.action;
     }
 }

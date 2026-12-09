@@ -3,10 +3,10 @@ import java.util.*;
 public class userMenu {
 
     //HashMap Creation
-    protected static Map<String, List<transaction>> bank = new HashMap<>(); //(key, list)
+    protected static Map<String, ArrayList<transaction>> bank = new HashMap<>(); //(key, list)
 
     //ArrayDeque/Queue Fifo to process transactions
-    protected static ArrayDeque<transaction> queue = new ArrayDeque<>();
+    protected static ArrayDeque<Runnable> queue = new ArrayDeque<>();
     
     //String person = transaction.userName + transaction.userId;
     //String would be inputted userName+assignedUserId: ex) Leon1
@@ -21,13 +21,23 @@ public class userMenu {
             String person = transaction.userName + transaction.userId;
 
             //Do as many actions as user wants before exiting
-            user.mainMenu(person, keyboard);
-            user.nextAction(keyboard);
+                while(transaction.exit != 5){
+                    user.mainMenu(person, keyboard);
+                    user.nextAction(keyboard); 
+               }    
 
-        }while(transaction.action != 5);
+        }while(transaction.exit != 5);
 
         //Output Queue Results
-        
+        while(!queue.isEmpty()){
+            queue.pollFirst().run();
+        }
+
+        user.accountHistory(keyboard);
+
+        System.out.println("Thank you for using our program! Have a great day!");
+        System.out.println();
+
         //Close Scanner
         keyboard.close();
     }

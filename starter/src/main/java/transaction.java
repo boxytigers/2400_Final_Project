@@ -3,58 +3,97 @@ import java.util.*;
 
 public class transaction{
 
-    //Fields for User input
-    //private String userName; //Their full name
-    //private int userId; //User Account # By order of Acc creation
+    private String userName = null;
+    private int userId = 0;
+    private BigDecimal balance = BigDecimal.ZERO; //0
+    private String recAcc = null;                //Recieving account name
+    private BigDecimal amount = BigDecimal.ZERO;   //0
+    private int action = 0;            //Prompt to enter 1,2,3 for whichever associated action (witchdraw, etc.)
+    private int initialDecision = 0;   //Create an new account or access an existing one
+    private int exit = 0;
+    private int transactionId = 0;
+    private int summary = 0;
 
-    //NOTE: MAKING ALL VARIABLES PROTECTED FOR NOW, EASIER TO RUN THE CODE, FEEL FREE TO EDIT LATER :)
-
-    protected static String userName = null;
-    protected static int userId = 0;
-    protected static BigDecimal balance = BigDecimal.ZERO; //0
-    protected static String recAcc = null;                //Recieving account name
-    protected static int transactionId = 0;                 //Transaction # 
-    protected static BigDecimal amount = BigDecimal.ZERO;   //0
-    protected static int action = 0;            //Prompt to enter 1,2,3 for whichever associated action (witchdraw, etc.)
-    protected static int initialDecision = 0;   //Create an new account or access an existing one
     
     //Output/Out of User Control
     private String status;
 
-    //changed from private to protected as well
-    protected transaction(String userName, int userId, BigDecimal balance, String recAcc, int transactionId, BigDecimal amount, int action){
-        //TODO: 
-        //  I think, by calling transaction as a subclass of user, 
-        //  we might not be able to access the user fields because the fields are private. Unless we make the getters in parent class public
+    transaction(){
+        userName = "";
+        userId++;
+        balance = BigDecimal.ZERO;
+        recAcc = "";
+        transactionId = 0;
+        amount = BigDecimal.ZERO;
+        action = 0;
+    }
+
+    private transaction(String userName, int userId, BigDecimal balance, String recAcc, int transactionId, BigDecimal amount, int action){
 
         this.userName = userName;
         this.userId = userId++;
         this.balance = balance;
         this.recAcc = recAcc;
-        this.transactionId = userId + transactionId; //Questionable (might not work)
+        this.transactionId = transactionId;
         this.amount = amount;
         this.action = action;
+    }
 
+    //Setters
+    public void setUserName(String userName){
+        this.userName = userName;
+    }
+
+    public void setUserId(int userId){
+        this.userId = userId;
+    }
+
+    public void setBalance(BigDecimal balance){
+        this.balance = balance;
+    }
+
+    public void setTransactionId(int transactionId){
+        this.transactionId = transactionId;
+    }
+
+    public void setRecAcc(String recAcc){
+        this.recAcc = recAcc;  //recieving account
+    }
+
+    public void setAmount(BigDecimal amount){
+        this.amount = amount;
+    }
+
+    public void setAction(int action){
+        this.action = action;
+    }
+
+    //Getters
+    protected String getUserName(){
+        return userName;
+    }
+
+    protected int getUserId(){
+        return userId;
     }
 
     protected BigDecimal getBalance(){
         return balance;
     }
 
-    protected static String getRecAcc(){
-        return recAcc;  //recieving account
-    }
-
-    protected static int getTransactionId(){
+    protected int getTransactionId(){
         return transactionId;
     }
 
-    protected static BigDecimal getAmount(){
+    protected String getRecAcc(){
+        return recAcc;  //recieving account
+    }
+
+    protected BigDecimal getAmount(){
         return amount;
     }
 
-    protected static int getAction(){
+    protected int getAction(){
         return action;
     }
-
 }
