@@ -19,89 +19,96 @@ public class fundChange {
 
     public BigDecimal fundChange(transaction transaction)
     {
-        action = transaction.getAction();   //Questionable. action is of type 'int' not BigDecimal
-        balance = transaction.getBalance();
-        amount = transaction.getAmount();
+        String person = transaction.getUserName() + transaction.getUserId();
 
-        //this may not work, or must be specifically initialized when called bc we are using a bigdecimal return type and recAcc is a string...
+        balance = userMenu.balances.get(person); //get current account balance
+
+        action = transaction.getAction();   //Questionable. action is of type 'int' not BigDecimal
+        amount = transaction.getAmount();
         recAcc = transaction.getRecAcc();   //Questionable
+        
      
         if (action == 1)    //withdraw
         {
-            String person = transaction.userName + transaction.userId;
-            withdraw();
-            userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transaction);
-            //return balance;
+            withdraw(transaction);
+
+            userMenu.balances.put(person,balance);    //save the updated balance
+            transaction.setBalance(balance);    //update the balance within the transaction after withdraw operation is done on it
+           
         }
         else if (action == 2)    //deposit
         {
-            String person = transaction.userName + transaction.userId;
-            deposit();
-            userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transaction);
-            //return balance;
+            deposit(transaction);
+            transaction.setBalance(balance); 
+           
         }
         else if (action == 3)    //transfer
         {
-            String person = transaction.userName + transaction.userId;
-            transfer();
-            userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transaction);
-            //return balance;
+            transfer(transaction);
+            transaction.setBalance(balance);
+            //userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transaction);
         }
-
         return balance;     //return a updated version of balance after transaction happens
     }
 
-    private BigDecimal withdraw()
+    private void withdraw(transaction transaction)
     {
         //compareTo: -1 = less that, 0 = equal, 1 = grater than
         if(amount.compareTo(balance) <= 0) //"is amount less than or equal to balance"
         {
-            transaction.balance = balance.subtract(amount);
+            String person = transaction.getUserName() + transaction.getUserId();
+            balance = balance.subtract(amount);
 
             System.out.println();
             System.out.println("Your withdrawal was successful!");
             System.out.println("This is your new balance: $" + balance);
-            
+
+            userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transaction);
         }
         else
         {
             System.out.println("Insufficient funds for requested withdraw");
         }
-        return balance;
+        //return balance;
     }
 
-    private void deposit()
+    private void deposit(transaction transaction)
     {
-        transaction.balance = balance.add(amount);
+        String person = transaction.getUserName() + transaction.getUserId();
+
+        balance = balance.add(amount);
         System.out.println();
         System.out.println("Your deposit was successful!");
         System.out.println("Your new balance is: $" + balance);
+
+        userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transaction);
     }
 
-    private void transfer()
+    private void transfer(transaction transaction)
     {
+        String person = transaction.getUserName() + transaction.getUserId();
         //TODO 
         //subtract from user, add to target
         //check if htey have enough money to transfer
         //check if recipient exists 
-        if (!userMenu.bank.containsKey(recAcc)){
-            System.out.println("User does not exist!");
-            return;
+        if(!userMenu.bank.containsKey(recAcc) || recAcc.equals(person)){
+            System.out.println("Invalid User!");
         }
-        
-        if(amount.compareTo(balance) <= 0) //"is amount less than or equal to balance"
+        else if(amount.compareTo(balance) <= 0) //"is amount less than or equal to balance"
         {
-            //balance = balance.subtract(amount); 
-            withdraw(); //subtract from the current user
+            balance = balance.subtract(amount); 
+            //withdraw(transaction); //subtract from the current user
 
-            //add to the rec Acc
+            //add amount to the recipient's account
             List<transaction> targetTransaction = userMenu.bank.get(recAcc);
 
             transaction target = targetTransaction.get(targetTransaction.size() - 1);
             target.setBalance(target.getBalance().add(amount));
             //userMenu.bank.get(balance);
+            userMenu.bank.computeIfAbsent(person, t -> new ArrayList<>()).add(transaction);
+            System.out.println("Your transfer was a SUCCESS");
         }
-        else
+        else if(amount.compareTo(balance) == -1)
         {
             System.out.println("Insufficient funds for the requested transfer");
         }

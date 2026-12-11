@@ -3,6 +3,8 @@ import java.util.*;
 
 public class transaction{
 
+    //cannot have static fields because each instance of object will overwrite the previous value
+    //when making calls to the fields, we will need to instantiate the class first
     private String userName = null;
     private int userId = 0;
     private BigDecimal balance = BigDecimal.ZERO; //0
@@ -28,7 +30,8 @@ public class transaction{
         action = 0;
     }
 
-    private transaction(String userName, int userId, BigDecimal balance, String recAcc, int transactionId, BigDecimal amount, int action){
+    //temporary public so user.java can read it during acc creation
+    public transaction(String userName, int userId, BigDecimal balance, String recAcc, int transactionId, BigDecimal amount, int action){
 
         this.userName = userName;
         this.userId = userId++;
@@ -68,6 +71,21 @@ public class transaction{
         this.action = action;
     }
 
+    public void setInitialDecision(int initialDecision)
+    {
+        this.initialDecision = initialDecision;
+    }
+
+    public void setSummary(int summary)
+    {
+        this.summary = summary;
+    }
+    public void setExit(int exit)
+    {
+        this.exit = exit;
+    }
+
+
     //Getters
     protected String getUserName(){
         return userName;
@@ -95,5 +113,16 @@ public class transaction{
 
     protected int getAction(){
         return action;
+    }
+
+    protected int getInitialDecision(){
+        return initialDecision;
+    }
+
+    protected int getSummary(){
+        return summary;
+    }
+    protected int getExit(){
+        return exit;
     }
 }
