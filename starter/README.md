@@ -7,7 +7,7 @@ This folder is a minimal Java 17/Maven scaffold. Copy it into a separate reposit
 ```bash
 mvn test
 mvn package
-mvn exec:java -Dexec.mainClass="edu.cpp.cs2400.starter.Main"
+mvn exec:java -Dexec.mainClass= "edu.cpp.cs2400.starter.Main"
 ```
 
 The scaffold intentionally contains only a harmless entry point and one test. Replace or extend them with your selected project’s model, data structures, algorithms, CLI, and tests.
