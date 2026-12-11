@@ -1,7 +1,3 @@
-# Project report template
-
-Copy this file into your project repository as `docs/PROJECT_REPORT.md` and replace the prompts.
-
 ## 1. Project identity
 
 - Project title: Bank Managemnet System 
@@ -202,7 +198,7 @@ Recieving Account:
 
 ## 8. Demonstration
 _Link to the demo video. Explain the workflow shown._
-
+https://youtu.be/ca9wlkM7txw?si=H25o1gp5zHIPvyro 
 
 ## 9. Limitations and future work
 _Describe known limitations, data-quality concerns, security or privacy concerns, and two realistic extensions._
